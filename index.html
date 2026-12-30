@@ -1,425 +1,103 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Muhammad Ahsan — AI Video & Premiere Pro Editor</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Ahsan Raza — AI Video Ads & UGC</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #050508;
-      color: #f4f4f6;
-      overflow-x: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #07090f;
+      color: #f5f7fb;
+      padding: 24px 18px 64px;
     }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .mail { text-align: center; font-size: 13px; color: #aab4c8; margin-bottom: 22px; }
+    .mail a { color: inherit; text-decoration: none; }
+    .hero {
+      background: linear-gradient(125deg, #26234d, #10152a 70%);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 36px;
     }
-
-    /* 3D Dark Clouds Fly-Through Intro */
-    #cloud-intro {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      perspective: 1000px;
-      background: radial-gradient(circle at center, #14122b 0%, #050508 100%);
-      overflow: hidden;
-      transition: opacity 0.75s ease, visibility 0.75s;
+    h1 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 8px; }
+    .sub { color: #c4cde0; margin-bottom: 16px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.12);
     }
-
-    #cloud-intro.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .cloud-puff {
-      position: absolute;
-      border-radius: 9999px;
-      background: radial-gradient(
-        circle at 35% 30%,
-        rgba(129, 140, 248, 0.35) 0%,
-        rgba(20, 18, 45, 0.88) 55%,
-        rgba(5, 5, 8, 0) 100%
-      );
-      filter: blur(22px);
-      box-shadow: 0 25px 70px rgba(99, 102, 241, 0.25);
-    }
-
-    .c-main {
-      width: 95vw;
-      height: 75vh;
-      top: 12%;
-      left: 2.5%;
-      animation: cloudZoomOut 1.45s cubic-bezier(0.55, 0.05, 0.68, 0.19) forwards;
-    }
-
-    .c-left {
-      width: 75vw;
-      height: 75vh;
-      top: 10%;
-      left: -18%;
-      animation: cloudPartLeft 1.4s cubic-bezier(0.5, 0.05, 0.7, 0.2) forwards;
-    }
-
-    .c-right {
-      width: 75vw;
-      height: 75vh;
-      top: 10%;
-      right: -18%;
-      animation: cloudPartRight 1.4s cubic-bezier(0.5, 0.05, 0.7, 0.2) forwards;
-    }
-
-    @keyframes cloudZoomOut {
-      0% { transform: translate3d(0, 0, 100px) scale(1); opacity: 1; }
-      100% { transform: translate3d(0, -30px, 950px) scale(2.8); opacity: 0; }
-    }
-
-    @keyframes cloudPartLeft {
-      0% { transform: translate3d(0, 0, 50px) scale(1); opacity: 1; }
-      100% { transform: translate3d(-65vw, 5vh, 800px) scale(2.3); opacity: 0; }
-    }
-
-    @keyframes cloudPartRight {
-      0% { transform: translate3d(0, 0, 50px) scale(1); opacity: 1; }
-      100% { transform: translate3d(65vw, -5vh, 800px) scale(2.3); opacity: 0; }
-    }
-
-    /* Interactive 3D Aura Card */
-    .perspective-stage {
-      perspective: 1400px;
-    }
-
-    .tilt-card {
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
-      box-shadow:
-        0 25px 70px -15px rgba(99, 102, 241, 0.42),
-        0 0 35px rgba(34, 211, 238, 0.16);
-    }
-
-    @media (min-width: 640px) {
-      .tilt-card-inner {
-        transform: translateZ(30px);
-      }
-    }
-
-    /* Kinetic Background Text */
-    @keyframes marqueeLeft {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .kinetic-track {
+    h2 { font-size: 26px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: #121622;
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 210px;
       display: flex;
-      width: max-content;
-      animation: marqueeLeft 26s linear infinite;
+      flex-direction: column;
+      justify-content: space-between;
     }
-
-    /* Dark Glass Cards */
-    .aura-card {
-      background: linear-gradient(145deg, rgba(20, 20, 28, 0.8), rgba(9, 9, 13, 0.95));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(20px);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    .tag {
+      align-self: flex-start;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      margin-bottom: 12px;
     }
-
-    .aura-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(129, 140, 248, 0.45);
-      box-shadow: 0 24px 48px -12px rgba(99, 102, 241, 0.25);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    body.ready .reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #aab4c8; }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-500 selection:text-white">
+<body>
+  <div class="wrap">
+    <div class="mail"><a href="mailto:ahsanhereyt@gmail.com">ahsanhereyt@gmail.com</a></div>
 
-  <!-- 3D CLOUDS INTRO -->
-  <div id="cloud-intro" aria-hidden="true">
-    <div class="cloud-puff c-left"></div>
-    <div class="cloud-puff c-right"></div>
-    <div class="cloud-puff c-main"></div>
+    <section class="hero">
+      <h1>Muhammad Ahsan Raza</h1>
+      <p class="sub">AI video ads, UGC and direct-response editing for brands &amp; creators.</p>
+      <div class="pills">
+        <span class="pill">Premiere Pro</span>
+        <span class="pill">Google Flow</span>
+        <span class="pill">Omni Flash</span>
+        <span class="pill">HeyGen</span>
+        <span class="pill">Seedance</span>
+        <span class="pill">Nano Banana</span>
+        <span class="pill">ElevenLabs</span>
+      </div>
+    </section>
+
+    <h2>Selected Work</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">FEATURED</span>
+        <div>
+          <h3>ONYX Club — Wellness Reel</h3>
+          <p>9:16 &amp; 4:5 promotional pacing with smooth speed ramps.</p>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">URDU VO</span>
+        <div>
+          <h3>Clinic AI UGC Hook</h3>
+          <p>Direct-response retention cut with AI character framing.</p>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">URDU VO</span>
+        <div>
+          <h3>3D Character Micro Story</h3>
+          <p>Pixar-style narrative pacing and clean voice sync.</p>
+        </div>
+      </div>
+    </div>
   </div>
-
-  <!-- FLOATING NAVBAR (Mobile & Desktop Responsive) -->
-  <header class="fixed top-3.5 sm:top-5 inset-x-0 z-50 px-3.5 sm:px-4">
-    <div class="max-w-3xl mx-auto bg-zinc-900/85 backdrop-blur-xl border border-white/10 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75)] rounded-full px-3.5 sm:px-4 py-2 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2 sm:gap-2.5 pl-0.5">
-        <img src="https://avatars.githubusercontent.com/ahsanhereyt-wq" alt="Muhammad Ahsan" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-indigo-400/50 bg-indigo-950" />
-        <span class="font-extrabold text-xs sm:text-sm tracking-tight text-white">
-          Muhammad <span class="text-indigo-400">Ahsan</span>
-        </span>
-      </a>
-
-      <nav class="hidden sm:flex items-center gap-6 text-xs font-semibold text-zinc-400">
-        <a href="#work" class="hover:text-white transition">Work</a>
-        <a href="#services" class="hover:text-white transition">Services</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="#work" class="sm:hidden px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-[11px] font-semibold">
-          Work
-        </a>
-        <a href="#contact" class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white text-zinc-950 text-[11px] sm:text-xs font-bold hover:bg-indigo-400 transition">
-          Hire Me
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- HERO SECTION -->
-  <section class="relative min-h-screen pt-24 sm:pt-32 pb-14 sm:pb-20 flex flex-col justify-between overflow-hidden bg-[#050508]">
-    <!-- Subtle Grid & Aura Glow -->
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:2.5rem_2.5rem] sm:bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_45%,#000_60%,transparent_100%)] pointer-events-none"></div>
-    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[320px] sm:w-[540px] h-[260px] sm:h-[340px] bg-indigo-600/20 blur-[110px] sm:blur-[140px] rounded-full pointer-events-none"></div>
-
-    <!-- Top Headline -->
-    <div class="max-w-4xl mx-auto px-4 sm:px-5 text-center relative z-10 reveal">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-semibold text-zinc-300 mb-4 sm:mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Available for Video Editing & AI Ad Projects
-      </div>
-
-      <h1 class="text-[2.1rem] leading-[1.12] sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight sm:leading-[1.05] text-white">
-        High-Converting <br />
-        <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">
-          AI Video & Direct Response
-        </span> Edits.
-      </h1>
-
-      <p class="mt-4 sm:mt-5 text-zinc-400 text-sm sm:text-lg max-w-xl mx-auto font-medium leading-relaxed px-2 sm:px-0">
-        Hi, I’m <strong class="text-white">Muhammad Ahsan</strong>. I create scroll-stopping AI UGC ads, 3D Pixar-style animations, and clean, fast-paced edits in <strong class="text-zinc-200">Premiere Pro</strong>.
-      </p>
-    </div>
-
-    <!-- Center 3D Aura Profile Card -->
-    <div class="relative my-8 sm:my-12 flex items-center justify-center">
-      <!-- Subtle Scrolling Text Behind -->
-      <div class="absolute inset-x-0 overflow-hidden pointer-events-none select-none opacity-[0.05]">
-        <div class="kinetic-track text-[4.5rem] sm:text-[9.5rem] font-extrabold uppercase tracking-tighter text-white whitespace-nowrap">
-          <span>AI UGC ADS • 3D PIXAR • DIRECT RESPONSE • PREMIERE PRO •&nbsp;</span>
-          <span>AI UGC ADS • 3D PIXAR • DIRECT RESPONSE • PREMIERE PRO •&nbsp;</span>
-        </div>
-      </div>
-
-      <!-- 3D Tilt Card (Mobile-Perfect Fit) -->
-      <div class="perspective-stage w-full px-4 sm:px-5 flex justify-center relative z-20">
-        <div id="hero-3d-card" class="tilt-card w-full max-w-[350px] sm:max-w-[385px] rounded-[1.75rem] sm:rounded-[2rem] bg-gradient-to-br from-indigo-600/90 via-violet-800/90 to-zinc-950 p-5 sm:p-7 text-white border border-white/20 cursor-pointer">
-          <div class="tilt-card-inner">
-            <!-- Profile Header -->
-            <div class="flex items-center gap-3 sm:gap-3.5 mb-4 sm:mb-5">
-              <img src="https://avatars.githubusercontent.com/ahsanhereyt-wq" alt="Muhammad Ahsan" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover object-top border-2 border-white/30 shadow-lg bg-indigo-950 shrink-0" />
-              <div>
-                <h2 class="font-extrabold text-base sm:text-lg text-white leading-tight">Muhammad Ahsan</h2>
-                <p class="text-[11px] sm:text-xs text-indigo-200 mt-0.5">AI Video & Premiere Pro Editor</p>
-              </div>
-            </div>
-
-            <p class="text-xs sm:text-sm text-zinc-200/90 leading-relaxed mb-4 sm:mb-5">
-              Turning scripts and raw ideas into retention-driven video ads using <span class="text-white font-semibold">Premiere Pro</span> & top AI models (<span class="text-white font-semibold">Veo 3.1/3/2, Seedance 2.0/1.0, HeyGen Avatar IV/III, Nano Banana Pro/2 & Omni Flash</span>).
-            </p>
-
-            <!-- Clean Model & Tool Pills -->
-            <div class="flex flex-wrap gap-1.5 mb-5 sm:mb-6">
-              <span class="px-2 sm:px-2.5 py-1 rounded-lg bg-black/35 border border-white/10 text-[10px] mono text-indigo-200">Premiere Pro</span>
-              <span class="px-2 sm:px-2.5 py-1 rounded-lg bg-black/35 border border-white/10 text-[10px] mono text-indigo-200">Veo 3.1 / 3 / 2 / Fast</span>
-              <span class="px-2 sm:px-2.5 py-1 rounded-lg bg-black/35 border border-white/10 text-[10px] mono text-indigo-200">Seedance 2.0 / 1.0 Pro</span>
-              <span class="px-2 sm:px-2.5 py-1 rounded-lg bg-black/35 border border-white/10 text-[10px] mono text-indigo-200">HeyGen Avatar IV / III</span>
-              <span class="px-2 sm:px-2.5 py-1 rounded-lg bg-black/35 border border-white/10 text-[10px] mono text-indigo-200">Nano Banana Pro / 2</span>
-              <span class="px-2 sm:px-2.5 py-1 rounded-lg bg-black/35 border border-white/10 text-[10px] mono text-indigo-200">Omni Flash</span>
-            </div>
-
-            <a href="#work" class="w-full py-3 rounded-xl bg-white text-zinc-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-indigo-100 transition shadow-lg">
-              View My Work →
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Subtle Bottom Line -->
-    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
-      <p class="text-[10px] sm:text-xs mono tracking-widest uppercase text-zinc-500">
-        AI UGC • Direct Response • 3D Pixar-Style Storytelling
-      </p>
-    </div>
-  </section>
-
-  <!-- FEATURED WORK SECTION -->
-  <section id="work" class="bg-[#050508] text-white py-14 sm:py-20 border-t border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-5">
-      <div class="mb-8 sm:mb-12">
-        <span class="mono text-xs font-bold uppercase tracking-widest text-indigo-400">Portfolio</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-1.5 sm:mt-2">Featured Projects</h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
-        <!-- Project 1 -->
-        <div class="aura-card rounded-3xl p-3.5 sm:p-4 flex flex-col">
-          <div class="aspect-[4/5] sm:aspect-[9/13] rounded-2xl bg-gradient-to-br from-indigo-950/70 via-zinc-900 to-black border border-white/10 flex flex-col items-center justify-center p-5 sm:p-6 text-center">
-            <span class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-[11px] mono font-bold">
-              AI UGC AD
-            </span>
-            <h3 class="text-lg sm:text-xl font-extrabold mt-3.5 sm:mt-4">Skincare Brand UGC</h3>
-            <p class="text-xs text-zinc-400 mt-1">SerlinoLab • Problem-Solution Hook</p>
-            <a href="mailto:ahsanhereyt@gmail.com?subject=AI%20UGC%20Sample%20Request" class="mt-5 sm:mt-6 px-5 py-2.5 rounded-full bg-white text-zinc-950 text-xs font-extrabold hover:bg-indigo-400 transition">
-              ▶ Request Sample
-            </a>
-          </div>
-          <div class="pt-3.5 sm:pt-4 px-1.5 sm:px-2 pb-1">
-            <h4 class="font-bold text-base">Direct Response AI UGC</h4>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
-              Realistic AI spokespersons generated with HeyGen (Avatar IV/III), Veo 3.1 & Omni Flash, cut with sharp captions in Premiere Pro.
-            </p>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="aura-card rounded-3xl p-3.5 sm:p-4 flex flex-col">
-          <div class="aspect-[4/5] sm:aspect-[9/13] rounded-2xl bg-gradient-to-br from-cyan-950/70 via-zinc-900 to-black border border-white/10 flex flex-col items-center justify-center p-5 sm:p-6 text-center">
-            <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-[11px] mono font-bold">
-              3D PIXAR STYLE
-            </span>
-            <h3 class="text-lg sm:text-xl font-extrabold mt-3.5 sm:mt-4">3D Character Story</h3>
-            <p class="text-xs text-zinc-400 mt-1">Lip-Sync & Custom Voiceover</p>
-            <a href="mailto:ahsanhereyt@gmail.com?subject=3D%20Animation%20Sample%20Request" class="mt-5 sm:mt-6 px-5 py-2.5 rounded-full bg-white text-zinc-950 text-xs font-extrabold hover:bg-cyan-400 transition">
-              ▶ Request Sample
-            </a>
-          </div>
-          <div class="pt-3.5 sm:pt-4 px-1.5 sm:px-2 pb-1">
-            <h4 class="font-bold text-base">3D Stylized Commercials</h4>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
-              Expressive 3D animated characters built with Nano Banana Pro/2, Seedance 2.0/1.0 & Veo models with smooth pacing.
-            </p>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="aura-card rounded-3xl p-3.5 sm:p-4 flex flex-col">
-          <div class="aspect-[4/5] sm:aspect-[9/13] rounded-2xl bg-gradient-to-br from-purple-950/70 via-zinc-900 to-black border border-white/10 flex flex-col items-center justify-center p-5 sm:p-6 text-center">
-            <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-[11px] mono font-bold">
-              DIRECT RESPONSE
-            </span>
-            <h3 class="text-lg sm:text-xl font-extrabold mt-3.5 sm:mt-4">High-Retention Promo</h3>
-            <p class="text-xs text-zinc-400 mt-1">Premiere Pro Pacing & SFX</p>
-            <a href="mailto:ahsanhereyt@gmail.com?subject=Direct%20Response%20Sample%20Request" class="mt-5 sm:mt-6 px-5 py-2.5 rounded-full bg-white text-zinc-950 text-xs font-extrabold hover:bg-purple-400 transition">
-              ▶ Request Sample
-            </a>
-          </div>
-          <div class="pt-3.5 sm:pt-4 px-1.5 sm:px-2 pb-1">
-            <h4 class="font-bold text-base">Fast-Paced Social Ads</h4>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
-              Strong 3-second hooks, clean subtitles, custom sound design, and high-converting CTA endings in Premiere Pro.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES & CONTACT SECTION -->
-  <section id="services" class="bg-[#050508] text-white py-14 sm:py-20 border-t border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-5">
-      <div class="grid md:grid-cols-3 gap-4 sm:gap-6 mb-14 sm:mb-20">
-        <div class="aura-card rounded-3xl p-6 sm:p-7">
-          <span class="mono text-xs text-indigo-400 font-bold">01</span>
-          <h3 class="text-lg font-extrabold mt-2 mb-2">AI UGC Video Ads</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            Script-to-screen AI creator ads using HeyGen (Avatar IV, III, Video Agent), Veo (3.1, 3, 2, Fast) & Omni Flash for TikTok, Reels, and Meta.
-          </p>
-        </div>
-
-        <div class="aura-card rounded-3xl p-6 sm:p-7">
-          <span class="mono text-xs text-cyan-400 font-bold">02</span>
-          <h3 class="text-lg font-extrabold mt-2 mb-2">Direct Response Editing</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            Retention-focused editing in Premiere Pro with dynamic captions, crisp cuts, and punchy sound design.
-          </p>
-        </div>
-
-        <div class="aura-card rounded-3xl p-6 sm:p-7">
-          <span class="mono text-xs text-purple-400 font-bold">03</span>
-          <h3 class="text-lg font-extrabold mt-2 mb-2">3D Pixar-Style Animations</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            Memorable 3D animated characters and brand stories crafted with Nano Banana (Pro, 2, Flash), Seedance (2.0, 1.0 Pro & Lite) & Veo.
-          </p>
-        </div>
-      </div>
-
-      <!-- Simple Contact Card -->
-      <div id="contact" class="aura-card rounded-[2rem] sm:rounded-[2.25rem] p-7 sm:p-14 text-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-indigo-600/15 via-purple-600/15 to-cyan-600/15 pointer-events-none"></div>
-        <div class="relative z-10">
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 sm:mb-4">
-            Let’s Work Together
-          </h2>
-          <p class="text-zinc-400 max-w-md mx-auto text-sm sm:text-base mb-7 sm:mb-8">
-            Send your product link, script, or raw footage—let’s create videos that convert.
-          </p>
-
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <a href="mailto:ahsanhereyt@gmail.com?subject=Video%20Project%20Inquiry" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-zinc-950 font-extrabold text-sm hover:bg-indigo-400 transition shadow-lg">
-              ahsanhereyt@gmail.com
-            </a>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm transition">
-              LinkedIn Profile
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <footer class="mt-12 sm:mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-2 text-center">
-        <p>© 2026 Muhammad Ahsan</p>
-        <p>AI Video & Premiere Pro Editor</p>
-      </footer>
-    </div>
-  </section>
-
-  <!-- 3D CLOUDS INTRO + 3D CARD TILT SCRIPT -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const cloudIntro = document.getElementById("cloud-intro");
-      setTimeout(() => {
-        document.body.classList.add("ready");
-      }, 650);
-      setTimeout(() => {
-        cloudIntro.classList.add("done");
-      }, 1450);
-
-      const card = document.getElementById("hero-3d-card");
-      if (card && window.innerWidth >= 640) {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -12;
-          const rotateY = ((x - centerX) / centerX) * 12;
-
-          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
-        });
-
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
-        });
-      }
-    });
-  </script>
 </body>
 </html>
